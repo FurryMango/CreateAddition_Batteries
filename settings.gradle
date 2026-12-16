@@ -1,0 +1,21 @@
+pluginManagement {
+    // Optional machine-specific proxy settings. Never bundle this file.
+    def proxy = file('gradle/proxy.properties')
+    if (proxy.isFile()) {
+        def local = new Properties()
+        proxy.withInputStream { local.load(it) }
+        ['http', 'https'].each { protocol ->
+            ['proxyHost', 'proxyPort'].each { key ->
+                def property = protocol + '.' + key
+                def value = local.getProperty('systemProp.' + property)
+                if (value && !System.getProperty(property)) System.setProperty(property, value)
+            }
+        }
+    }
+    repositories {
+        maven { url = 'https://maven.neoforged.net/releases' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = 'createaddition_batteries'

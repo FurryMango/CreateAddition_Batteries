@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bottom=false,top=false": {
+      "model": "createaddition_batteries:block/middle"
+    },
+    "bottom=true,top=false": {
+      "model": "createaddition_batteries:block/bottom"
+    },
+    "bottom=false,top=true": {
+      "model": "createaddition_batteries:block/top"
+    },
+    "bottom=true,top=true": {
+      "model": "createaddition_batteries:block/single"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bottom=false,top=false": {
+      "model": "createaddition_batteries:block/flow_middle"
+    },
+    "bottom=true,top=false": {
+      "model": "createaddition_batteries:block/flow_bottom"
+    },
+    "bottom=false,top=true": {
+      "model": "createaddition_batteries:block/flow_top"
+    },
+    "bottom=true,top=true": {
+      "model": "createaddition_batteries:block/flow_single"
+    }
+  }
+}

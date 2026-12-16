@@ -1,0 +1,39 @@
+# Gradle caches and build output
+/.gradle/
+/build/
+/out/
+*.class
+
+# NeoForge development runs, worlds and logs
+/run/
+/runs/
+/logs/
+/crash-reports/
+/.mixin.out/
+
+# Machine-specific JDK, dependency paths and proxy settings
+/local-jdk.txt
+/local.properties
+/gradle/proxy.properties
+
+# IDE metadata
+/.idea/
+*.iml
+*.iws
+*.ipr
+/.vscode/
+/.classpath
+/.project
+/.settings/
+/bin/
+
+# JVM crash dumps and OS metadata
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep the Gradle wrapper, including its bootstrap JAR
+!/gradle/wrapper/gradle-wrapper.jar

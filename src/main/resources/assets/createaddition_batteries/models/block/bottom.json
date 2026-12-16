@@ -1,0 +1,9 @@
+{
+  "parent": "createaddition:block/modular_accumulator/block_bottom",
+  "textures": {
+    "0": "createaddition_batteries:block/lid",
+    "1": "createaddition_batteries:block/case",
+    "4": "createaddition_batteries:block/case",
+    "particle": "createaddition_batteries:block/case"
+  }
+}

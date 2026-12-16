@@ -1,0 +1,6 @@
+{
+  "values": [
+    "createaddition_batteries:dense_accumulator",
+    "createaddition_batteries:flow_battery"
+  ]
+}

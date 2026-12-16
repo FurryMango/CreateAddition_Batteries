@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AAA",
+    "ARA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "createaddition:modular_accumulator"
+    },
+    "R": {
+      "item": "createaddition:electrum_rod"
+    }
+  },
+  "result": {
+    "id": "createaddition_batteries:dense_accumulator",
+    "count": 1
+  }
+}

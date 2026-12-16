@@ -1,0 +1,102 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+group = 'com.ru0ling.createaddition'
+version = '1.3.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.265'
+    runs {
+        client {
+            client()
+            gameDirectory = file('run/client')
+        }
+        server {
+            server()
+            gameDirectory = file('run/server')
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        createaddition_batteries { sourceSet sourceSets.main }
+    }
+}
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+// Use the release JAR in development, including its runtime Jar-in-Jar libraries.
+// Expose the same Registrate, Ponder and Flywheel APIs to javac.
+configurations {
+    createRelease { canBeConsumed = false; transitive = false }
+    implementation.extendsFrom(createRelease)
+}
+def createApis = tasks.register('extractCreateApis', Sync) {
+    from({ zipTree(configurations.createRelease.singleFile) }) {
+        include 'META-INF/jarjar/*.jar'
+    }
+    into layout.buildDirectory.dir('create-api')
+}
+neoForge.ideSyncTask(createApis)
+neoForge.addModdingDependenciesTo(sourceSets.test)
+configurations.testCompileOnly.extendsFrom(configurations.compileOnly)
+dependencies {
+    createRelease 'maven.modrinth:create:UjX6dr61' // Create 6.0.10 for 1.21.1
+    compileOnly files(createApis).asFileTree.matching { include '**/*.jar' }
+    implementation 'maven.modrinth:createaddition:hsjVajlP' // Crafts & Additions 1.7.2
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.register('layerProbe', Jar) {
+    dependsOn testClasses
+    archiveFileName = 'layer_probe.jar'
+    destinationDirectory = layout.buildDirectory.dir('probes')
+    from(sourceSets.test.output) { include '**/test/layer/**' }
+    from 'src/test/fixtures/qa-layer'
+}
+tasks.register('flowProbe', Jar) {
+    dependsOn testClasses
+    archiveFileName = 'flow_probe.jar'
+    destinationDirectory = layout.buildDirectory.dir('probes')
+    from(sourceSets.test.output) { include '**/test/flow/**' }
+    from 'src/test/fixtures/probe'
+}
+
+// These fixtures run inside NeoForge, not in a JUnit process.
+tasks.named('test') { enabled = false }
+tasks.register('verifyMod') {
+    dependsOn jar, testClasses
+    def archive = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    inputs.file(archive)
+    doLast {
+        new java.util.zip.ZipFile(archive.get().asFile).withCloseable { zip ->
+            def entry = { String name ->
+                def item = zip.getEntry(name)
+                if (!item) throw new GradleException("Missing entry: $name")
+                item
+            }
+            def cfg = new groovy.json.JsonSlurper().parse(zip.getInputStream(entry('createaddition_batteries.mixins.json')))
+            cfg.mixins.each { entry(cfg.package.replace('.', '/') + '/' + it + '.class') }
+            entry('com/ru0ling/createaddition/batteries/Dense.class')
+            entry('icon.png')
+            def meta = zip.getInputStream(entry('META-INF/neoforge.mods.toml')).getText('UTF-8')
+            assert meta.contains('version="' + project.version + '"')
+            assert !zip.entries().any { it.name.contains('/test/') || it.name.endsWith('Probe.class') }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifyMod' }

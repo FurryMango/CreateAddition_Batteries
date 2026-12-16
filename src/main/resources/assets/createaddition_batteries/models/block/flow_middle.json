@@ -1,0 +1,9 @@
+{
+  "parent": "createaddition:block/modular_accumulator/block_middle",
+  "textures": {
+    "0": "createaddition_batteries:block/flow_lid",
+    "1": "createaddition_batteries:block/flow_case",
+    "4": "createaddition_batteries:block/flow_case",
+    "particle": "createaddition_batteries:block/flow_case"
+  }
+}

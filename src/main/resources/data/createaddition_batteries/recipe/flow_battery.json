@@ -1,0 +1,30 @@
+{
+  "type": "createaddition_batteries:sealed_flow",
+  "category": "redstone",
+  "pattern": [
+    " W ",
+    "ZAC",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "item": "createaddition:copper_wire"
+    },
+    "Z": {
+      "item": "createaddition:zinc_sheet"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "B": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "id": "createaddition_batteries:flow_battery",
+    "count": 1
+  }
+}
