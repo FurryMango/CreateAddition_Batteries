@@ -13,6 +13,15 @@ import java.util.Set;
 
 @Mixin(value = EnergyNetwork.class, remap = false)
 abstract class NetworkBuffer {
+    @Shadow public abstract boolean isValid();
+
+    // A connector may still hold the old network until its next tick after a merge.
+    // Reject both simulated and committed IO after the buffers have been transferred.
+    @Inject(method = {"push(IZ)I", "pull(IZ)I"}, at = @At("HEAD"), cancellable = true, require = 2)
+    private void batteries$rejectStalePort(int amount, boolean simulate, CallbackInfoReturnable<Integer> result) {
+        if (!isValid()) result.setReturnValue(0);
+    }
+
     @Shadow private int inDemand;
     @Shadow private int outDemand;
     @Shadow Set<?> members;
