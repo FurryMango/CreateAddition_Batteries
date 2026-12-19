@@ -3,6 +3,9 @@ package com.ru0ling.createaddition.batteries;
 import com.mrh0.createaddition.blocks.modular_accumulator.*;
 import com.mrh0.createaddition.config.CommonConfig;
 import com.mrh0.createaddition.energy.InternalEnergyStorage;
+import com.mrh0.createaddition.index.CALang;
+import com.mrh0.createaddition.util.Util;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -26,11 +29,15 @@ public class Cell extends ModularAccumulatorBlockEntity {
         return flow ? 4000000 : 128000000;
     }
 
-    Cell root() {
+    public Cell root() {
         return getControllerBE() instanceof Cell c ? c : null;
     }
 
-    long limit() {
+    public long storedEnergy() {
+        return charge;
+    }
+
+    public long limit() {
         return (long) unit() * Math.max(1, getTotalAccumulatorSize());
     }
 
@@ -97,8 +104,24 @@ public class Cell extends ModularAccumulatorBlockEntity {
     public boolean addToGoggleTooltip(List<Component> list, boolean sneak) {
         Cell c = root();
         if (c == null) return false;
-        list.add(Component.literal(String.format("    %,d / %,d FE", c.charge, c.limit())).withColor(0x62DFE9));
+        appendBatteryInfo(list, c.charge, c.limit());
         return true;
+    }
+
+    static void appendBatteryInfo(List<Component> list, long stored, long capacity) {
+        CALang.builder().add(Component.translatable("createaddition.tooltip.accumulator.info")
+                .withStyle(ChatFormatting.WHITE)).forGoggles(list);
+        appendEnergy(list, "createaddition.tooltip.energy.stored", stored);
+        appendEnergy(list, "createaddition.tooltip.energy.capacity", capacity);
+    }
+
+    private static void appendEnergy(List<Component> list, String label, long amount) {
+        CALang.builder().add(Component.translatable(label).withStyle(ChatFormatting.GRAY)).forGoggles(list);
+        // The original formatter only accepts int. Large banks need the same rounding in G.
+        String value = amount <= Integer.MAX_VALUE ? Util.format((int) amount)
+                : Math.round(amount / 100_000_000d) / 10d + "G";
+        CALang.builder().add(Component.literal(" " + value + "⚡")
+                .withStyle(ChatFormatting.AQUA)).forGoggles(list);
     }
 
     @Override
@@ -148,6 +171,7 @@ public class Cell extends ModularAccumulatorBlockEntity {
             if (!simulate && a > 0) {
                 c.charge += a;
                 c.setChanged();
+                c.sendData();
             }
             return a;
         }
@@ -160,6 +184,7 @@ public class Cell extends ModularAccumulatorBlockEntity {
             if (!simulate && a > 0) {
                 c.charge -= a;
                 c.setChanged();
+                c.sendData();
             }
             return a;
         }

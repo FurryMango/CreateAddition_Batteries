@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.ru0ling.createaddition.batteries.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["Capacity", "Links", "LayerPlacement", "ConnectorRates", "NetworkBuffer"],
+  "mixins": ["Capacity", "Links", "LayerPlacement", "ConnectorRates", "NetworkBuffer", "JadeEnergy"],
   "injectors": { "defaultRequire": 1 }
 }
