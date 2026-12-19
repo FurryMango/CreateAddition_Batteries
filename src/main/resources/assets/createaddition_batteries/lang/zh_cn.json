@@ -1,4 +1,6 @@
 {
   "block.createaddition_batteries.dense_accumulator": "高密度蓄电池",
-  "block.createaddition_batteries.flow_battery": "液流电池"
+  "block.createaddition_batteries.flow_battery": "液流电池",
+  "message.createaddition_batteries.charge": "充电 %s FE",
+  "message.createaddition_batteries.discharge": "放电 %s FE"
 }

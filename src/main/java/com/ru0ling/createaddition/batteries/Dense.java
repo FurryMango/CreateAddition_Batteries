@@ -60,6 +60,7 @@ public class Dense {
         ITEMS.register(bus);
         TYPES.register(bus);
         FlowRecipe.SERIALIZERS.register(bus);
+        CapacitorInteractions.register();
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey().equals(CreateAddition.MAIN_TAB.getKey())) {
                 e.accept(FLOW_ITEM.get());

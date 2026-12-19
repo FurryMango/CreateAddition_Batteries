@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
 group = 'com.ru0ling.createaddition'
-version = '1.3.1'
+version = '1.4.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
@@ -91,8 +91,16 @@ tasks.register('verifyMod') {
                 item
             }
             def cfg = new groovy.json.JsonSlurper().parse(zip.getInputStream(entry('createaddition_batteries.mixins.json')))
-            cfg.mixins.each { entry(cfg.package.replace('.', '/') + '/' + it + '.class') }
+            (cfg.mixins + (cfg.client ?: [])).each { entry(cfg.package.replace('.', '/') + '/' + it + '.class') }
+            assert cfg.mixins.contains('CapacitorStack')
             entry('com/ru0ling/createaddition/batteries/Dense.class')
+            entry('com/ru0ling/createaddition/batteries/CapacitorInteractions.class')
+            entry('data/createaddition_batteries/damage_type/capacitor_shock.json')
+            ['armor', 'cooldown', 'enchantments', 'resistance'].each { protection ->
+                def tag = entry("data/minecraft/tags/damage_type/bypasses_${protection}.json")
+                def contents = new groovy.json.JsonSlurper().parse(zip.getInputStream(tag))
+                assert contents.values.contains('createaddition_batteries:capacitor_shock')
+            }
             entry('icon.png')
             def meta = zip.getInputStream(entry('META-INF/neoforge.mods.toml')).getText('UTF-8')
             assert meta.contains('version="' + project.version + '"')
