@@ -37,3 +37,7 @@ Desktop.ini
 
 # Keep the Gradle wrapper, including its bootstrap JAR
 !/gradle/wrapper/gradle-wrapper.jar
+
+# Local agent instructions and generated tooling
+/AGENTS.md
+/.ai_generated_files/
