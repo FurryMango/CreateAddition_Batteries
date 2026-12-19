@@ -14,6 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 public class Cell extends ModularAccumulatorBlockEntity {
+    private static final int FLOW_FE = 2_000_000;
+    private static final int DENSE_FE = 32_000_000;
+
     final boolean flow;
     final Port port;
     long charge;
@@ -26,7 +29,7 @@ public class Cell extends ModularAccumulatorBlockEntity {
     }
 
     int unit() {
-        return flow ? 4000000 : 128000000;
+        return flow ? FLOW_FE : DENSE_FE;
     }
 
     public Cell root() {
@@ -146,7 +149,7 @@ public class Cell extends ModularAccumulatorBlockEntity {
 
     class Port extends InternalEnergyStorage {
         Port() {
-            super(128000000, CommonConfig.ACCUMULATOR_MAX_INPUT.get(), CommonConfig.ACCUMULATOR_MAX_OUTPUT.get());
+            super(DENSE_FE, CommonConfig.ACCUMULATOR_MAX_INPUT.get(), CommonConfig.ACCUMULATOR_MAX_OUTPUT.get());
         }
 
         @Override
