@@ -19,6 +19,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.minecraft.resources.ResourceLocation;
 
@@ -44,7 +46,8 @@ public class Dense {
             BlockEntityType.Builder.of(Cell::new, FLOW_BLOCK.get()).build(null));
     static final Queue<Runnable> pending = new ArrayDeque<>();
 
-    public Dense(IEventBus bus) {
+    public Dense(IEventBus bus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.SERVER, WireConfig.SPEC);
         // Resolve 1.2.x save data without registering duplicate blocks or items.
         for (String path : List.of(NAME, FLOW)) {
             var before = ResourceLocation.fromNamespaceAndPath("yvni_dense", path);
