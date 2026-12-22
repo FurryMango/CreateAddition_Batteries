@@ -3,11 +3,11 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="createaddition_batteries"
-version="1.3.1"
+version="1.4.0"
 displayName="创想附加：电池附加"
 logoFile="icon.png"
 logoBlur=false
-description="将创想附加的蓄电池容量提升至每块 16M FE，新增 4M FE 液流电池与 128M FE 高密度蓄电池，支持连体储能与动态电量显示。"
+description="液流电池每块可储存 2M FE，创想附加的蓄电池每块可储存 4M FE，高密度蓄电池每块可储存 32M FE。支持连体储能与动态电量显示。电容可堆叠至 64 个，右键向机器放电，潜行右键充电，右键生物可释放电击。"
 [[mixins]]
 config="createaddition_batteries.mixins.json"
 [[dependencies.createaddition_batteries]]
@@ -16,6 +16,3 @@ type="required"
 versionRange="[1.7.2,1.8)"
 ordering="AFTER"
 side="BOTH"
-
-
-
